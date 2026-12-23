@@ -2,6 +2,9 @@
 
 专为 **Easttop（东方鼎）24 孔 C 大调双排复音口琴**（如 T2403 / T2406S 亚式独奏标准排列）打造的零基础交互式网页学习室。无需安装后端或插件，打开浏览器即可可视化看孔位、听真实复音颤音、跟谱练习，并通过麦克风进行实时音高识别与走位纠错。
 
+> **在线体验（GitHub Pages）**：<https://huan2022a.github.io/easttop-harmonica-tutor/>  
+> 已启用 HTTPS 安全访问，手机与电脑浏览器打开即可直接使用实时麦克风测音纠错与本地学习进度保存。
+
 ---
 
 ## 核心功能模块
@@ -70,7 +73,11 @@ npx vite preview --host localhost --port 4173
 ### 麦克风权限与本地进度说明
 
 - 浏览器安全策略要求仅在 **`http://localhost`** 或 **HTTPS** 环境下才允许调用麦克风（`navigator.mediaDevices.getUserMedia`）。请勿直接通过 `file://` 打开页面。
-- 课程进度、单音命中统计与每日练琴清单保存在浏览器 `localStorage` 中，建议固定同一本地端口（如 `http://localhost:4173`）访问以持续保留记录。
+- 课程进度、单音命中统计与每日练琴清单保存在浏览器 `localStorage` 中，建议固定同一本地端口（如 `http://localhost:4173`）或直接访问 GitHub Pages 线上地址以持续保留记录。
+
+### 更新线上 GitHub Pages
+
+当前线上站点通过 `gh-pages` 分支发布（`vite.config.ts` 已配置 `base: './'`，兼容根路径与子路径）。修改源码后，可执行 `npm run build` 并将 `dist/` 内容（含 `.nojekyll`）推送至 `gh-pages` 分支更新；如需切换为 GitHub Actions 自动部署，在本地执行 `gh auth refresh -s workflow` 授权后添加部署 workflow 即可。
 
 ---
 
