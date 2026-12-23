@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF6F0;
+  --color-ivory-soft: #F3ECE1;
+  --color-ivory-deep: #E8DEC9;
+  --color-walnut: #2B211B;
+  --color-walnut-muted: #5C4B40;
+  --color-walnut-soft: #8A7668;
+  --color-blow: #D97706;
+  --color-blow-bright: #F59E0B;
+  --color-blow-soft: #FEF3C7;
+  --color-draw: #0D9488;
+  --color-draw-bright: #14B8A6;
+  --color-draw-soft: #CCFBF1;
+  --color-brass: #C59B5F;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #FAF6F0;
+    color: #2B211B;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+}
+
+/* Subtle warm rice-paper studio backdrop */
+.studio-canvas {
+  background-color: #FAF6F0;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(217, 119, 6, 0.055), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(13, 148, 136, 0.055), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgba(197, 155, 95, 0.06), transparent 45%);
+}
+
+/* Warm artisan paper card */
+.artisan-card {
+  background: rgba(255, 253, 249, 0.92);
+  border: 1px solid rgba(43, 33, 27, 0.09);
+  box-shadow:
+    0 1px 2px rgba(43, 33, 27, 0.04),
+    0 8px 24px -12px rgba(43, 33, 27, 0.09);
+}
+
+/* Easttop brushed stainless cover plate metallic sheen */
+.harmonica-cover-top {
+  background: linear-gradient(
+    180deg,
+    #F3F4F6 0%,
+    #E2E5EA 18%,
+    #C7CDD6 48%,
+    #E8EBEF 74%,
+    #B8C0CB 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(43, 33, 27, 0.22),
+    0 3px 8px rgba(43, 33, 27, 0.16);
+}
+
+.harmonica-cover-bottom {
+  background: linear-gradient(
+    180deg,
+    #B8C0CB 0%,
+    #DFE3E8 32%,
+    #C5CCD5 68%,
+    #9AA3AF 100%
+  );
+  box-shadow:
+    inset 0 2px 3px rgba(43, 33, 27, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+    0 8px 18px -6px rgba(43, 33, 27, 0.35);
+}
+
+/* Brushed metallic horizontal micro-grain */
+.brushed-metal {
+  position: relative;
+}
+.brushed-metal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.4) 0px,
+    rgba(255, 255, 255, 0.4) 1px,
+    transparent 1px,
+    transparent 3px,
+    rgba(30, 41, 59, 0.12) 3px,
+    rgba(30, 41, 59, 0.12) 4px
+  );
+}
+
+/* Comb body (dark resin/ebony inner grille of Easttop T2403/T2406S) */
+.harmonica-comb {
+  background: linear-gradient(180deg, #1E1713 0%, #2C221D 50%, #19130F 100%);
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.65),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.65);
+}
+
+/* Brass reedplate edges */
+.brass-trim {
+  background: linear-gradient(90deg, #9C783F 0%, #DFBD7B 28%, #C49A52 52%, #E3C483 78%, #957038 100%);
+}
+
+/* Individual reed aperture cell */
+.reed-cell {
+  background: linear-gradient(180deg, #100C0A 0%, #1C1612 100%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
+}
+
+/* Breath ripple animations for Blow (outward warm amber) and Draw (inward cool teal) */
+@keyframes blowRipple {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65), inset 0 0 8px rgba(254, 243, 199, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(245, 158, 11, 0), inset 0 0 12px rgba(254, 243, 199, 0.9);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0), inset 0 0 8px rgba(254, 243, 199, 0.7);
+  }
+}
+
+@keyframes drawRipple {
+  0% {
+    box-shadow: 0 0 0 8px rgba(20, 184, 166, 0), inset 0 0 6px rgba(204, 251, 241, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.65), inset 0 0 14px rgba(204, 251, 241, 0.95);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(20, 184, 166, 0), inset 0 0 6px rgba(204, 251, 241, 0.5);
+  }
+}
+
+@keyframes targetPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes breathArrowOut {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+@keyframes breathArrowIn {
+  0%, 100% { transform: translateY(-3px); opacity: 0.85; }
+  50% { transform: translateY(2px); opacity: 1; }
+}
+
+.animate-blow-ripple {
+  animation: blowRipple 0.95s ease-out infinite;
+}
+
+.animate-draw-ripple {
+  animation: drawRipple 0.95s ease-in infinite;
+}
+
+.animate-target-pulse {
+  animation: targetPulse 1.4s ease-in-out infinite;
+}
+
+.animate-breath-out {
+  animation: breathArrowOut 0.9s ease-in-out infinite;
+}
+
+.animate-breath-in {
+  animation: breathArrowIn 0.9s ease-in-out infinite;
+}
+
+/* Clean custom scrollbar for harmonica tray and sheet music */
+.harmonica-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(138, 118, 104, 0.45) rgba(232, 222, 201, 0.4);
+}
+.harmonica-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 6px;
+}
+.harmonica-scroll::-webkit-scrollbar-track {
+  background: rgba(232, 222, 201, 0.45);
+  border-radius: 999px;
+}
+.harmonica-scroll::-webkit-scrollbar-thumb {
+  background: rgba(138, 118, 104, 0.5);
+  border-radius: 999px;
+}
+.harmonica-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(92, 75, 64, 0.7);
+}
+
+/* Safe area helper for mobile bottom nav */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Jianpu dot alignment */
+.jianpu-note {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
